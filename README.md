@@ -1,23 +1,22 @@
 # Hi, I'm Onder Yurtsever 👋
 
-**QA Automation · AI & RAG Systems**
-
-**security toolkit for developers**
-          **AI evolutee**
+**QA Automation · AI & RAG Systems · LLM Testing**
 
 I bridge robust software testing and LLM / RAG workflows: building guardrails for AI systems, and the test harness that proves they work.
 
-**▶ Try it free in your browser:** [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yurtseveronder-design/sentinel-rag-demo/blob/main/notebooks/try_sentinel.ipynb)
+## 🚀 Start here
 
-**▶ Or run the full stack with one command** (Docker; fail-closed, local only):
+- **Want a working guard + demo?** → one-command Docker + Colab
+  [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/yurtseveronder-design/sentinel-rag-demo/blob/main/notebooks/try_sentinel.ipynb) (free, in your browser), or the whole stack locally (Docker; fail-closed, local only):
 
-```bash
-curl -sL https://raw.githubusercontent.com/yurtseveronder-design/ai-sentinel/main/docker-compose.quickstart.yml | docker compose -f - up
-```
+  ```bash
+  curl -sL https://raw.githubusercontent.com/yurtseveronder-design/ai-sentinel/main/docker-compose.quickstart.yml | docker compose -f - up
+  ```
+
+- **Want to test any LLM or chatbot?** → [llm-api-test-kit](https://github.com/yurtseveronder-design/llm-api-test-kit): pytest checks for prompt-injection leaks, refusals, hallucination, consistency and output format. Runs offline in 30 seconds, or against Claude, OpenAI-compatible models (Ollama) or your own bot.
+- **Want to try breaking the guard?** → [sentinel-arena](https://github.com/yurtseveronder-design/sentinel-arena): submit a prompt-injection attack by pull request, and see [what got through](https://yurtseveronder-design.github.io/sentinel-arena/).
 
 For AI agents: [`capabilities.json`](https://github.com/yurtseveronder-design/ai-sentinel/blob/main/capabilities.json) · [`openapi.json`](https://github.com/yurtseveronder-design/ai-sentinel/blob/main/openapi.json) · [`results/latest.json`](https://github.com/yurtseveronder-design/sentinel-eval/blob/main/results/latest.json)
-
-Try the prompt-injection challenge: [sentinel-arena](https://github.com/yurtseveronder-design/sentinel-arena) · [Live results](https://yurtseveronder-design.github.io/sentinel-arena/)
 
 ---
 
@@ -48,6 +47,14 @@ flowchart LR
 | [sentinel-support-assistant](https://github.com/yurtseveronder-design/sentinel-support-assistant) | Demo app: a support-agent Q&A assistant guarded at input, retrieved documents and output, with 28 locked test questions |
 | [llm-testbench](https://github.com/yurtseveronder-design/llm-testbench) | Small rule-based test tool for any text-in, text-out LLM app |
 | [sentinel-arena](https://github.com/yurtseveronder-design/sentinel-arena) | Open challenge: submit a prompt-injection attack by pull request; CI scores it against the guard and a [public page](https://yurtseveronder-design.github.io/sentinel-arena/) shows what got through (seed set is builder-written, so not independent) |
+| [llm-api-test-kit](https://github.com/yurtseveronder-design/llm-api-test-kit) | pytest kit for any LLM or chatbot: injection leaks, refusal and over-refusal, grounding, consistency, output format. CI proves it passes a well-behaved demo bot and fails a deliberately flawed one. Checks are heuristics, and it has not yet been run against a live model |
+
+**Small building blocks** (zero runtime dependencies, tested, CI on Python 3.10-3.13):
+
+| Repo | Role |
+|---|---|
+| [compact-rag](https://github.com/yurtseveronder-design/compact-rag) | Small RAG toolkit: BM25 + optional hybrid search, refuses when nothing relevant is found, retrieval evaluation (hit@k, MRR) |
+| [compact-support-agent](https://github.com/yurtseveronder-design/compact-support-agent) | Tool-calling customer-support agent (FAQ, order lookup, tickets, human handoff). Works offline, or with Claude / OpenAI-compatible models; scripted scenario tests included |
 
 ### 📊 How well does it work? (measured 2026-11-14; classifier rows 2026-11-15)
 
@@ -60,7 +67,7 @@ Measured on a blind set of 55 prompts (ai-sentinel `a2d574c`, sentinel-semantic 
 | ProtectAI classifier + embeddings | **83%** | 8% |
 | Other pretrained classifier (deepset, a public model) | **93%** | 12% |
 
-The default setup stops classic English injection phrases and little else, The pretrained classifiers catch far more but also block more harmless prompts, so test them on your own traffic before relying on them.
+The default setup stops classic English injection phrases and little else. The pretrained classifiers catch far more but also block more harmless prompts, so test them on your own traffic before relying on them.
 The sets are small, so treat the figures as indicative. Method, every configuration and the limits:
 [sentinel-eval](https://github.com/yurtseveronder-design/sentinel-eval/blob/main/RESULTS.md). What slips through is
 shown in [sentinel-rag-demo](https://github.com/yurtseveronder-design/sentinel-rag-demo). Threat model:
