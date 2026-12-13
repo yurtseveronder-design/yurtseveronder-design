@@ -54,6 +54,7 @@ flowchart LR
 | Repo | Role |
 |---|---|
 | [compact-rag](https://github.com/yurtseveronder-design/compact-rag) | Small RAG toolkit: BM25 + optional hybrid search, refuses when nothing relevant is found, retrieval evaluation (hit@k, MRR) |
+| [yt-transcript-rag](https://github.com/yurtseveronder-design/yt-transcript-rag) | Search the YouTube videos you index (from caption files you supply) and get timestamped links to the exact moment. Typo-tolerant keyword search, optional meaning-based search. Does not download from YouTube or see what is on screen |
 | [compact-support-agent](https://github.com/yurtseveronder-design/compact-support-agent) | Tool-calling customer-support agent (FAQ, order lookup, tickets, human handoff). Works offline, or with Claude / OpenAI-compatible models; scripted scenario tests included |
 
 ### 📊 How well does it work? (measured 2026-11-14; classifier rows 2026-11-15)
