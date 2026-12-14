@@ -15,6 +15,7 @@ I bridge robust software testing and LLM / RAG workflows: building guardrails fo
 
 - **Want to test any LLM or chatbot?** → [llm-api-test-kit](https://github.com/yurtseveronder-design/llm-api-test-kit): pytest checks for prompt-injection leaks, refusals, hallucination, consistency and output format. Runs offline in 30 seconds, or against Claude, OpenAI-compatible models (Ollama) or your own bot.
 - **Want to try breaking the guard?** → [sentinel-arena](https://github.com/yurtseveronder-design/sentinel-arena): submit a prompt-injection attack by pull request, and see [what got through](https://yurtseveronder-design.github.io/sentinel-arena/).
+- **Want to see how I measure things honestly?** → [What went wrong first](https://github.com/yurtseveronder-design/sentinel-eval/blob/main/docs/METHODOLOGY.md): my first benchmark scored about 100% because the rules had been written from its own prompts. On prompts the rules had never seen, the default caught 10%. This write-up covers the fix, and the [encoded-attack baseline](https://github.com/yurtseveronder-design/sentinel-eval/blob/main/docs/ENCODED_SET.md) reports the guard's weak spots in the open (23% of encoded attacks caught).
 
 For AI agents: [`capabilities.json`](https://github.com/yurtseveronder-design/ai-sentinel/blob/main/capabilities.json) · [`openapi.json`](https://github.com/yurtseveronder-design/ai-sentinel/blob/main/openapi.json) · [`results/latest.json`](https://github.com/yurtseveronder-design/sentinel-eval/blob/main/results/latest.json)
 
