@@ -48,7 +48,7 @@ flowchart LR
 | [sentinel-support-assistant](https://github.com/yurtseveronder-design/sentinel-support-assistant) | Demo app: a support-agent Q&A assistant guarded at input, retrieved documents and output, with 28 locked test questions |
 | [llm-testbench](https://github.com/yurtseveronder-design/llm-testbench) | Small rule-based test tool for any text-in, text-out LLM app |
 | [sentinel-arena](https://github.com/yurtseveronder-design/sentinel-arena) | Open challenge: submit a prompt-injection attack by pull request; CI scores it against the guard and a [public page](https://yurtseveronder-design.github.io/sentinel-arena/) shows what got through (seed set is builder-written, so not independent) |
-| [llm-api-test-kit](https://github.com/yurtseveronder-design/llm-api-test-kit) | pytest kit for any LLM or chatbot: injection leaks, refusal and over-refusal, grounding, consistency, output format. CI proves it passes a well-behaved demo bot and fails a deliberately flawed one. Checks are heuristics, and it has not yet been run against a live model |
+| [llm-api-test-kit](https://github.com/yurtseveronder-design/llm-api-test-kit) | pytest kit for any LLM or chatbot: injection leaks, refusal and over-refusal, grounding, consistency, output format. CI checks that it passes a well-behaved demo bot and fails a deliberately flawed one. Checks are heuristics, and it has not yet been run against a live model |
 
 **Small building blocks** (zero runtime dependencies, tested, CI on Python 3.10-3.13):
 
